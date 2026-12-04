@@ -59,7 +59,7 @@ class CommandController extends \yii\console\Controller {
     return exit(ExitCode::UNSPECIFIED_ERROR);
   }
   public function printWarning($msg, $header = null, $prefix = '', $color = Console::FG_PURPLE, $style = Console::BOLD) {
-    $print = $this->print['warning'];
+//    $print = $this->print['warning'];
     if ($prefix !== '') $this->stdout($prefix);
     $this->stdout(Console::ansiFormat(" ! ", [Console::FG_YELLOW, Console::NORMAL]));
     if (isset($header)) $this->stdout(implode('', array_filter([$header,($msg) ? ' ' : null])));
@@ -71,7 +71,7 @@ class CommandController extends \yii\console\Controller {
     return true;
   }
   public function printNotice($msg, $header = null, $prefix = '', $color = Console::FG_GREY, $style = Console::BOLD) {
-    $print = $this->print['notice'];
+//    $print = $this->print['notice'];
     if ($prefix !== '') $this->stdout($prefix);
     $this->stdout(Console::ansiFormat(" * ", [Console::FG_BLUE, Console::BOLD]));
     if (isset($header)) $this->stdout(implode('', array_filter([$header,($msg) ? ' ' : null])));
@@ -83,7 +83,7 @@ class CommandController extends \yii\console\Controller {
     return true;
   }
   public function printOk($msg, $header = null, $prefix = '', $color = Console::FG_YELLOW, $style = Console::BOLD) {
-    $print = $this->print['ok'];
+//    $print = $this->print['ok'];
     if ($prefix !== '') $this->stdout($prefix);
     $this->stdout(Console::ansiFormat(" ✔ ", [Console::FG_GREEN, Console::BOLD]));
     if (isset($header)) $this->stdout(implode('', array_filter([$header,($msg) ? ' ' : null])));
@@ -95,7 +95,7 @@ class CommandController extends \yii\console\Controller {
     return true;
   }
   public function printFailed($msg, $header = null, $prefix = '', $color = Console::FG_YELLOW, $style = Console::BOLD) {
-    $print = $this->print['failed'];
+//    $print = $this->print['failed'];
     if ($prefix !== '') $this->stderr($prefix);
     $this->stderr(Console::ansiFormat(" ✘ ", [Console::FG_RED, Console::BOLD]));
     if (isset($header)) $this->stderr(implode('', array_filter([$header,($msg) ? ' ' : null])));
