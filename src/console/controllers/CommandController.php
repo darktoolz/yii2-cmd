@@ -16,10 +16,10 @@ class CommandController extends \yii\console\Controller {
     'h'     => '-h',
   ];
   public static $print = [
-    'ok'      => ['sign' => [" ✔ ", [Console::FG_GREEN,   Console::BOLD]],    '' => [Console::FG_YELLOW,  Console::BOLD]],
-    'failed'  => ['sign' => [" ✘ ", [Console::FG_RED,     Console::BOLD]],    '' => [Console::FG_YELLOW,  Console::BOLD]],
-    'warning' => ['sign' => [" ! ", [Console::FG_YELLOW,  Console::NORMAL]],  '' => [Console::FG_PURPLE, Console::BOLD]],
-    'notice'  => ['sign' => [" * ", [Console::FG_BLUE,    Console::BOLD]],    '' => [Console::FG_GREY,    Console::BOLD]],
+    'ok'      => ['v' => [" ✔ ", [Console::FG_GREEN,   Console::BOLD]],    '+' => [Console::FG_GREY,    Console::BOLD]],
+    'failed'  => ['v' => [" ✘ ", [Console::FG_RED,     Console::BOLD]],    '+' => [Console::FG_YELLOW,  Console::BOLD]],
+    'warning' => ['v' => [" ! ", [Console::FG_YELLOW,  Console::NORMAL]],  '+' => [Console::FG_PURPLE,  Console::BOLD]],
+    'notice'  => ['v' => [" * ", [Console::FG_BLUE,    Console::BOLD]],    '+' => [Console::FG_GREY,    Console::BOLD]],
   ];
   public $color = true;
 //  public $help  = false;
@@ -58,11 +58,11 @@ class CommandController extends \yii\console\Controller {
     }
     return exit(ExitCode::UNSPECIFIED_ERROR);
   }
-
   public function printWarning($msg, $header = null, $prefix = '', $color = Console::FG_PURPLE, $style = Console::BOLD) {
+    $print = $this->print['warning'];
     if ($prefix !== '') $this->stdout($prefix);
     $this->stdout(Console::ansiFormat(" ! ", [Console::FG_YELLOW, Console::NORMAL]));
-    if (isset($header)) $this->stdout(implode(':', array_filter([$header,($msg) ? ' ' : null])));
+    if (isset($header)) $this->stdout(implode('', array_filter([$header,($msg) ? ' ' : null])));
     if ($msg) {
       if ($header) $msg = Console::ansiFormat($msg, [$color, $style]);
       $this->stdout($msg);
@@ -71,22 +71,22 @@ class CommandController extends \yii\console\Controller {
     return true;
   }
   public function printNotice($msg, $header = null, $prefix = '', $color = Console::FG_GREY, $style = Console::BOLD) {
+    $print = $this->print['notice'];
     if ($prefix !== '') $this->stdout($prefix);
-//    $this->stdout(" * ", Console::FG_BLUE, Console::NORMAL);
     $this->stdout(Console::ansiFormat(" * ", [Console::FG_BLUE, Console::BOLD]));
-    if (isset($header)) $this->stdout(implode(':', array_filter([$header,($msg) ? ' ' : null])));
+    if (isset($header)) $this->stdout(implode('', array_filter([$header,($msg) ? ' ' : null])));
     if ($msg) {
       if ($header) $msg = Console::ansiFormat($msg, [$color, $style]);
       $this->stdout($msg);
-//      $this->stdout($msg, $color, $style);
     }
     $this->stdout("\n");
     return true;
   }
   public function printOk($msg, $header = null, $prefix = '', $color = Console::FG_YELLOW, $style = Console::BOLD) {
+    $print = $this->print['ok'];
     if ($prefix !== '') $this->stdout($prefix);
     $this->stdout(Console::ansiFormat(" ✔ ", [Console::FG_GREEN, Console::BOLD]));
-    if (isset($header)) $this->stdout(implode(':', array_filter([$header,($msg) ? ' ' : null])));
+    if (isset($header)) $this->stdout(implode('', array_filter([$header,($msg) ? ' ' : null])));
     if ($msg) {
       if ($header) $msg = Console::ansiFormat($msg, [$color, $style]);
       $this->stdout($msg);
@@ -95,9 +95,10 @@ class CommandController extends \yii\console\Controller {
     return true;
   }
   public function printFailed($msg, $header = null, $prefix = '', $color = Console::FG_YELLOW, $style = Console::BOLD) {
+    $print = $this->print['failed'];
     if ($prefix !== '') $this->stderr($prefix);
     $this->stderr(Console::ansiFormat(" ✘ ", [Console::FG_RED, Console::BOLD]));
-    if (isset($header)) $this->stderr(implode(':', array_filter([$header,($msg) ? ' ' : null])));
+    if (isset($header)) $this->stderr(implode('', array_filter([$header,($msg) ? ' ' : null])));
     if ($msg) {
       if ($header) $msg = Console::ansiFormat($msg, [$color, $style]);
       $this->stderr($msg);
