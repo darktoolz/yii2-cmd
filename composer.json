@@ -50,4 +50,6 @@
   "scripts": {
     "test": "./vendor/bin/yii test"
   }
+  "minimum-stability": "stable",
+  "prefer-stable": true
 }
