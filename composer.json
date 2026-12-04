@@ -16,7 +16,7 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "yii\\": "src",
+      "yii\\": "src"
     }
   },
   "authors": [{
