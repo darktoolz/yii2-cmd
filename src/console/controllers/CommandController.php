@@ -33,8 +33,6 @@ class CommandController extends \yii\console\Controller {
     if (is_null($t)) return $cmd[$id];
     if (!isset($cmd[$id][$t])) return $alt;
     return $cmd[$id][$t];
-//    if (isset($cmd[$id]) && is_null($t)) return $cmd[$id];
-//    return (($id=$a->id) && ($cmd = static::$cmd) && isset($cmd[$id]) && isset($cmd[$id]['options'])) ? $cmd[$id]['options'] : [];
   }
   public function options($a) { return $this->getCmdHelp($a, 'options', []); }
   public function optionAliases() { return $this->getCmdHelp('alias', null, []); }
@@ -58,52 +56,28 @@ class CommandController extends \yii\console\Controller {
     }
     return exit(ExitCode::UNSPECIFIED_ERROR);
   }
-  public function printWarning($msg, $header = null, $prefix = '', $color = Console::FG_PURPLE, $style = Console::BOLD) {
-//    $print = $this->print['warning'];
-    if ($prefix !== '') $this->stdout($prefix);
-    $this->stdout(Console::ansiFormat(" ! ", [Console::FG_YELLOW, Console::NORMAL]));
-    if (isset($header)) $this->stdout(implode('', array_filter([$header,($msg) ? ' ' : null])));
+
+  public function printWarning($msg, $header = null, $prefix = '') { return $this->print('warning', $msg, $header, $prefix); }
+  public function printNotice($msg, $header = null, $prefix = '') { return $this->print('notice', $msg, $header, $prefix); }
+  public function printOk($msg, $header = null, $prefix = '') { return $this->print('ok', $msg, $header, $prefix); }
+  public function printFailed($msg, $header = null, $prefix = '') { return $this->print('failed', $msg, $header, $prefix); }
+
+  public function out($s, $stderr = false) { return ($stderr) ? $this->stderr($s) : $this->stdout($s); }
+  public function print($level, $msg, $header = null, $prefix = '') {
+    assert(static::$print[$level], sprintf('bad level: %s', $level));
+    $print = static::$print[$level];
+    $stderr = @$print['stderr'];
+    $signconf = @$print['v'] ?? ['',[]];
+    $plus = @$print['+'];
+    if ($prefix !== '') $this->out($prefix, $stderr);
+    $sign = Console::ansiFormat($signconf[0], $signconf[1]);
+    $this->out($sign, $stderr);
+    if (isset($header)) $this->out(implode('', array_filter([$header,($msg) ? ' ' : null])), $stderr);
     if ($msg) {
-      if ($header) $msg = Console::ansiFormat($msg, [$color, $style]);
-      $this->stdout($msg);
+      if ($header && $plus) $msg = Console::ansiFormat($msg, $plus);
+      $this->out($msg, $stderr);
     }
-    $this->stdout("\n");
-    return true;
-  }
-  public function printNotice($msg, $header = null, $prefix = '', $color = Console::FG_GREY, $style = Console::BOLD) {
-//    $print = $this->print['notice'];
-    if ($prefix !== '') $this->stdout($prefix);
-    $this->stdout(Console::ansiFormat(" * ", [Console::FG_BLUE, Console::BOLD]));
-    if (isset($header)) $this->stdout(implode('', array_filter([$header,($msg) ? ' ' : null])));
-    if ($msg) {
-      if ($header) $msg = Console::ansiFormat($msg, [$color, $style]);
-      $this->stdout($msg);
-    }
-    $this->stdout("\n");
-    return true;
-  }
-  public function printOk($msg, $header = null, $prefix = '', $color = Console::FG_YELLOW, $style = Console::BOLD) {
-//    $print = $this->print['ok'];
-    if ($prefix !== '') $this->stdout($prefix);
-    $this->stdout(Console::ansiFormat(" ✔ ", [Console::FG_GREEN, Console::BOLD]));
-    if (isset($header)) $this->stdout(implode('', array_filter([$header,($msg) ? ' ' : null])));
-    if ($msg) {
-      if ($header) $msg = Console::ansiFormat($msg, [$color, $style]);
-      $this->stdout($msg);
-    }
-    $this->stdout("\n");
-    return true;
-  }
-  public function printFailed($msg, $header = null, $prefix = '', $color = Console::FG_YELLOW, $style = Console::BOLD) {
-//    $print = $this->print['failed'];
-    if ($prefix !== '') $this->stderr($prefix);
-    $this->stderr(Console::ansiFormat(" ✘ ", [Console::FG_RED, Console::BOLD]));
-    if (isset($header)) $this->stderr(implode('', array_filter([$header,($msg) ? ' ' : null])));
-    if ($msg) {
-      if ($header) $msg = Console::ansiFormat($msg, [$color, $style]);
-      $this->stderr($msg);
-    }
-    $this->stderr("\n");
+    $this->out("\n", $stderr);
     return true;
   }
 }
